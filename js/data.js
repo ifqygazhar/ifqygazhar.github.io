@@ -81,6 +81,11 @@ const skills = {
       items: ["Dart", "Kotlin", "Flutter", "Android Native"],
     },
     {
+      category: "Web Development",
+      color: "orange",
+      items: ["Javascript", "Typescript", "Svelte", "SvelteKit"],
+    },
+    {
       category: "UI/UX Design",
       color: "purple",
       items: ["Figma", "UI/UX Designer", "Mobile Design", "Prototyping"],
@@ -109,6 +114,11 @@ const skills = {
       category: "Pengembangan Mobile",
       color: "blue",
       items: ["Dart", "Kotlin", "Flutter", "Android Native"],
+    },
+    {
+      category: "Pengenbangan Web",
+      color: "orange",
+      items: ["Javascript", "Typescript", "Svelte", "SvelteKit"],
     },
     {
       category: "Desain UI/UX",
