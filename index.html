@@ -46,7 +46,7 @@
             content="https://ifqy.dev/assets/profile.jpeg"
         />
 
-        <link href="images/favicon.ico" rel="icon" />
+        <link href="assets/icon/favicon.ico" rel="icon" />
         <link
             rel="apple-touch-icon"
             sizes="180x180"
@@ -97,6 +97,30 @@
 
         <!-- Font Awesome -->
         <link rel="stylesheet" href="fontawesome/css/all.min.css" />
+        <script>
+            const colorClassMap = {
+                blue: {
+                    badgeBg: "bg-blue-100 dark:bg-blue-900/50",
+                    badgeText: "text-blue-800 dark:text-blue-300",
+                },
+                orange: {
+                    badgeBg: "bg-orange-100 dark:bg-orange-900/50",
+                    badgeText: "text-orange-800 dark:text-orange-300",
+                },
+                purple: {
+                    badgeBg: "bg-purple-100 dark:bg-purple-900/50",
+                    badgeText: "text-purple-800 dark:text-purple-300",
+                },
+                green: {
+                    badgeBg: "bg-green-100 dark:bg-green-900/50",
+                    badgeText: "text-green-800 dark:text-green-300",
+                },
+                indigo: {
+                    badgeBg: "bg-indigo-100 dark:bg-indigo-900/50",
+                    badgeText: "text-indigo-800 dark:text-indigo-300",
+                },
+            };
+        </script>
         <!-- CRITICAL: Initialize theme BEFORE page renders to prevent flash -->
         <script>
             (function () {
@@ -565,16 +589,24 @@
             }
 
             function renderSkills() {
+                console.log("colorClassMap:", colorClassMap);
                 const section = document.getElementById("skillsSection");
                 const skillsData = getCurrentSkills();
                 const skillsHTML = skillsData
                     .map((skillCategory) => {
+                        console.log("Skill color:", skillCategory.color);
+                        // Get the classes from the map, default to a gray color if not found
+                        const classes = colorClassMap[skillCategory.color] || {
+                            badgeBg: "bg-gray-100",
+                            badgeText: "text-gray-800",
+                        };
+                        console.log("Applied classes:", classes);
                         const badgesHTML = skillCategory.items
                             .map(
                                 (skill) =>
-                                    `<span class="skill-badge px-3 py-1 bg-${skillCategory.color}-100 dark:bg-${skillCategory.color}-900/50 text-${skillCategory.color}-800 dark:text-${skillCategory.color}-300 rounded-full text-sm">
-                            ${skill}
-                        </span>`,
+                                    `<span class="skill-badge px-3 py-1 ${classes.badgeBg} ${classes.badgeText} rounded-full text-sm">
+                                         ${skill}
+                                     </span>`,
                             )
                             .join("");
 
@@ -677,15 +709,20 @@
 
                 const projectsHTML = projectsData
                     .map((project) => {
+                        // Get the classes from the map
+                        const classes = colorClassMap[project.color] || {
+                            badgeBg: "bg-gray-100",
+                            badgeText: "text-gray-800",
+                        };
+
                         const techBadgesHTML = project.technologies
                             .map(
                                 (tech) =>
-                                    `<span class="px-2 py-1 bg-${project.color}-100 dark:bg-${project.color}-900/50 text-${project.color}-800 dark:text-${project.color}-300 rounded text-xs">
-                            ${tech}
-                        </span>`,
+                                    `<span class="px-2 py-1 ${classes.badgeBg} ${classes.badgeText} rounded text-xs">
+                                           ${tech}
+                                       </span>`,
                             )
                             .join("");
-
                         return `
                         <div class="project-card bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
                             <img src="${project.image}" alt="${project.title}" class="w-full h-48 object-cover" />
