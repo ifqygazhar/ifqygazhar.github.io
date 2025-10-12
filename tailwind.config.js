@@ -29,6 +29,8 @@ export default {
     "dark:text-purple-300",
     "dark:text-green-300",
     "dark:text-indigo-300",
+
+    "cursor-pointer",
   ],
   theme: {
     extend: {},
