@@ -106,7 +106,31 @@
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         />
 
-        <!-- Data File -->
+        <!-- CRITICAL: Initialize theme BEFORE page renders to prevent flash -->
+        <script>
+            (function () {
+                const savedThemeMode =
+                    localStorage.getItem("themeMode") || "auto";
+
+                function getSystemTheme() {
+                    return window.matchMedia("(prefers-color-scheme: dark)")
+                        .matches
+                        ? "dark"
+                        : "light";
+                }
+
+                let actualTheme =
+                    savedThemeMode === "auto"
+                        ? getSystemTheme()
+                        : savedThemeMode;
+
+                if (actualTheme === "dark") {
+                    document.documentElement.classList.add("dark");
+                }
+            })();
+        </script>
+
+        <!-- Data File - Load BEFORE other scripts -->
         <script src="js/data.js"></script>
 
         <!-- Custom CSS -->
@@ -147,6 +171,16 @@
 
             .dark .language-btn.active {
                 background: rgba(129, 140, 248, 0.8);
+            }
+
+            /* Prevent layout shift during load */
+            #personalInfoSection,
+            #skillsSection,
+            #experienceSection,
+            #educationSection,
+            #certificationsSection,
+            #projectsSection {
+                min-height: 50px;
             }
         </style>
     </head>
@@ -408,7 +442,6 @@
 
             function handleScroll() {
                 if (!isMobile()) {
-                    // Reset header position for desktop
                     header.classList.remove("header-hidden");
                     body.classList.remove("header-padding");
                     return;
@@ -418,40 +451,33 @@
                     window.pageYOffset || document.documentElement.scrollTop;
                 const scrollDifference = scrollTop - lastScrollTop;
 
-                // Clear existing timeout
                 if (scrollTimeout) {
                     clearTimeout(scrollTimeout);
                 }
 
-                // Hide header when scrolling down, show when scrolling up
                 if (scrollDifference > 5 && scrollTop > 100) {
-                    // Scrolling down - hide header
                     header.classList.add("header-hidden");
                     body.classList.add("header-padding");
                 } else if (scrollDifference < -5 || scrollTop <= 100) {
-                    // Scrolling up or near top - show header
                     header.classList.remove("header-hidden");
                     body.classList.remove("header-padding");
                 }
 
-                // Auto-show header after user stops scrolling
                 scrollTimeout = setTimeout(() => {
                     if (isMobile() && scrollTop > 100) {
                         header.classList.remove("header-hidden");
                     }
-                }, 2000); // Show header 2 seconds after scrolling stops
+                }, 2000);
 
                 lastScrollTop = scrollTop;
             }
 
-            // Touch/hover zone to show header on mobile
             function createHeaderShowZone() {
                 if (!isMobile()) return;
 
                 const showZone = document.createElement("div");
                 showZone.className = "header-show-zone";
 
-                // Show header when touching near top of screen
                 showZone.addEventListener("touchstart", () => {
                     header.classList.remove("header-hidden");
                     body.classList.remove("header-padding");
@@ -460,13 +486,11 @@
                 document.body.appendChild(showZone);
             }
 
-            // Handle window resize
             function handleResize() {
                 if (!isMobile()) {
                     header.classList.remove("header-hidden");
                     body.classList.remove("header-padding");
 
-                    // Remove show zone if it exists
                     const showZone =
                         document.querySelector(".header-show-zone");
                     if (showZone) {
@@ -477,9 +501,7 @@
                 }
             }
 
-            // Initialize auto-hide functionality
             function initializeAutoHide() {
-                // Add scroll listener with throttling
                 let ticking = false;
 
                 window.addEventListener("scroll", () => {
@@ -492,16 +514,13 @@
                     }
                 });
 
-                // Add resize listener
                 window.addEventListener("resize", handleResize);
-
-                // Initial setup
                 handleResize();
             }
+
             document.getElementById("footerYear").textContent =
                 new Date().getFullYear();
 
-            // Update text content based on current language
             function updateTextContent() {
                 const texts = getCurrentUITexts();
                 document.querySelectorAll("[data-text]").forEach((element) => {
@@ -512,7 +531,6 @@
                 });
             }
 
-            // Render functions with multilanguage support
             function renderPersonalInfo() {
                 const section = document.getElementById("personalInfoSection");
                 const personalData = getCurrentPersonalInfo();
@@ -544,7 +562,6 @@
                     </div>
                 `;
 
-                // Update header and footer
                 document.getElementById("headerName").textContent =
                     personalData.name;
                 document.getElementById("footerName").textContent =
@@ -714,7 +731,6 @@
                     })
                     .join("");
 
-                // Add WhatsApp if not in contacts
                 const hasWhatsApp = personalData.contacts.some(
                     (c) => c.type === "whatsapp",
                 );
@@ -738,7 +754,6 @@
                 section.innerHTML = contactsHTML;
             }
 
-            // Initialize all sections when page loads
             function initializePage() {
                 renderPersonalInfo();
                 renderSkills();
@@ -750,7 +765,6 @@
                 updateTextContent();
             }
 
-            // Print CV function
             function printCV() {
                 showTab("cv");
                 const existingNotifications =
@@ -787,7 +801,6 @@
                 }, 100);
             }
 
-            // Open project function
             function openProject(projectId) {
                 const projectsData = getCurrentProjects();
                 const texts = getCurrentUITexts();
@@ -800,7 +813,7 @@
                 }
             }
 
-            // Theme management with system preference support
+            // Theme management
             let currentThemeMode = "auto";
             const html = document.documentElement;
             const themeSwitch = document.getElementById("themeSwitch");
@@ -876,7 +889,6 @@
                     }
                 });
 
-            // Tab functionality
             function showTab(tabName) {
                 document.getElementById("cv").classList.add("hidden");
                 document.getElementById("projects").classList.add("hidden");
@@ -928,12 +940,13 @@
                 }, 2000);
             }
 
-            // Initialize everything when page loads
-            window.addEventListener("load", () => {
+            // CRITICAL FIX: Use DOMContentLoaded instead of 'load'
+            // DOMContentLoaded fires when DOM is ready, NOT waiting for images
+            document.addEventListener("DOMContentLoaded", () => {
                 initializeLanguage();
                 initializePage();
                 initializeTheme();
-                initializeAutoHide(); // Add this line
+                initializeAutoHide();
 
                 const hash = window.location.hash.substring(1);
                 if (hash === "projects") {
