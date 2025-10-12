@@ -46,7 +46,7 @@
             content="https://ifqy.dev/assets/profile.jpeg"
         />
 
-        <link href="images/favicon.png" rel="icon" />
+        <link href="images/favicon.ico" rel="icon" />
         <link
             rel="apple-touch-icon"
             sizes="180x180"
@@ -94,21 +94,13 @@
 
         <!-- Tailwind CSS -->
         <link href="css/output.css" rel="stylesheet" />
-        <script>
-            tailwind.config = {
-                darkMode: "class",
-            };
-        </script>
 
         <!-- Font Awesome -->
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        />
-
+        <link rel="stylesheet" href="fontawesome/css/all.min.css" />
         <!-- CRITICAL: Initialize theme BEFORE page renders to prevent flash -->
         <script>
             (function () {
+                // Just apply the theme, don't manage state here
                 const savedThemeMode =
                     localStorage.getItem("themeMode") || "auto";
 
@@ -124,8 +116,11 @@
                         ? getSystemTheme()
                         : savedThemeMode;
 
+                // Apply dark class immediately
                 if (actualTheme === "dark") {
                     document.documentElement.classList.add("dark");
+                } else {
+                    document.documentElement.classList.remove("dark");
                 }
             })();
         </script>
@@ -226,24 +221,23 @@
 
                         <!-- Theme Toggle -->
                         <div class="flex items-center space-x-3">
-                            <span
+                            <button
                                 class="theme-icon text-sm text-yellow-500"
                                 id="sunIcon"
                                 onclick="setThemeMode('light')"
+                                type="button"
+                                aria-label="Light Mode"
                             >
                                 <i class="fas fa-sun"></i>
-                            </span>
+                            </button>
                             <div
                                 class="toggle-switch auto"
                                 id="themeSwitch"
-                                onclick="cycleTheme()"
+                                role="button"
+                                tabindex="0"
+                                aria-label="Toggle Theme"
                             >
-                                <input
-                                    type="checkbox"
-                                    id="themeToggle"
-                                    style="pointer-events: none"
-                                />
-                                <span class="slider"></span>
+                                <div class="slider"></div>
                                 <div
                                     class="theme-indicator"
                                     id="themeIndicator"
@@ -251,13 +245,15 @@
                                     Auto
                                 </div>
                             </div>
-                            <span
+                            <button
                                 class="theme-icon text-sm text-blue-400"
                                 id="moonIcon"
                                 onclick="setThemeMode('dark')"
+                                type="button"
+                                aria-label="Dark Mode"
                             >
                                 <i class="fas fa-moon"></i>
-                            </span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -813,8 +809,8 @@
                 }
             }
 
-            // Theme management
-            let currentThemeMode = "auto";
+            // Theme management - IMPROVED VERSION
+            let currentThemeMode = localStorage.getItem("themeMode") || "auto";
             const html = document.documentElement;
             const themeSwitch = document.getElementById("themeSwitch");
             const themeIndicator = document.getElementById("themeIndicator");
@@ -835,22 +831,38 @@
                     actualTheme = currentThemeMode;
                 }
 
+                console.log(
+                    "Applying theme:",
+                    currentThemeMode,
+                    "->",
+                    actualTheme,
+                ); // Debug log
+
+                // Force remove/add class to ensure it applies
                 if (actualTheme === "dark") {
-                    html.classList.add("dark");
+                    html.classList.remove("dark"); // Remove first
+                    void html.offsetWidth; // Force reflow
+                    html.classList.add("dark"); // Then add
                 } else {
                     html.classList.remove("dark");
                 }
+
                 updateThemeUI();
             }
 
             function updateThemeUI() {
+                // Update switch appearance
                 themeSwitch.className = `toggle-switch ${currentThemeMode}`;
+
+                // Update indicator text
                 const indicators = {
                     auto: "Auto",
                     light: "Light",
                     dark: "Dark",
                 };
                 themeIndicator.textContent = indicators[currentThemeMode];
+
+                // Update icon states
                 sunIcon.classList.toggle(
                     "active",
                     currentThemeMode === "light",
@@ -859,28 +871,46 @@
                     "active",
                     currentThemeMode === "dark",
                 );
+
+                // Debug: Check if dark class is applied
+                console.log(
+                    "Dark class applied?",
+                    html.classList.contains("dark"),
+                );
+                console.log("Current theme mode:", currentThemeMode);
             }
 
             function setThemeMode(mode) {
+                console.log("Setting theme mode to:", mode); // Debug log
                 currentThemeMode = mode;
                 localStorage.setItem("themeMode", mode);
                 applyTheme();
             }
 
             function cycleTheme() {
-                const modes = ["auto", "light", "dark"];
+                const modes = ["light", "auto", "dark"];
                 const currentIndex = modes.indexOf(currentThemeMode);
                 const nextIndex = (currentIndex + 1) % modes.length;
                 setThemeMode(modes[nextIndex]);
             }
 
             function initializeTheme() {
-                const savedThemeMode =
-                    localStorage.getItem("themeMode") || "auto";
-                currentThemeMode = savedThemeMode;
+                // Don't re-read from localStorage since we already did at the top
                 applyTheme();
+
+                // Add click event to theme switch
+                if (themeSwitch) {
+                    themeSwitch.addEventListener("click", cycleTheme);
+                    themeSwitch.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            cycleTheme();
+                        }
+                    });
+                }
             }
 
+            // Listen for system theme changes
             window
                 .matchMedia("(prefers-color-scheme: dark)")
                 .addEventListener("change", () => {
