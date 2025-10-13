@@ -9,7 +9,7 @@ const personalInfo = {
     title: "Mobile Developer",
     description:
       "Mobile Developer and UI/UX Designer with experience in Flutter, Dart, and Kotlin. Experienced in cross-platform mobile application development and attractive user interface design. Passionate about creating user-friendly and performant mobile applications.",
-    profileImage: "./assets/images/profile.jpeg",
+    profileImage: "./assets/images/profile.webp",
     contacts: [
       {
         type: "email",
@@ -42,7 +42,7 @@ const personalInfo = {
     title: "Mobile Developer",
     description:
       "Mobile Developer dan UI/UX Designer dengan pengalaman dalam Flutter, Dart, dan Kotlin. Berpengalaman dalam pengembangan aplikasi mobile cross-platform dan desain antarmuka pengguna yang menarik. Passionate dalam menciptakan aplikasi mobile yang user-friendly dan performant.",
-    profileImage: "./assets/images/profile.jpeg",
+    profileImage: "./assets/images/profile.webp",
     contacts: [
       {
         type: "email",
@@ -447,6 +447,54 @@ const certifications = [
 const projects = {
   en: [
     {
+      id: "Mangaloom",
+      title: "Mangaloom Mobile - Read Comics for Free",
+      description:
+        "Free comic reading application with complete features and no ads!, Built with Flutter.",
+      image: "./assets/images/mangaloom.webp",
+      technologies: [
+        "Flutter",
+        "Dart",
+        "Drift (sqlite)",
+        "riverpod",
+        "Dio",
+        "Shared Preferences",
+        "auto route",
+        "notification",
+      ],
+      color: "indigo",
+      githubUrl:
+        "https://play.google.com/store/apps/details?id=id.mangaloom.app&hl=id",
+    },
+    {
+      id: "Mangaloom Website",
+      title: "Mangaloom Website - Read Comics for Free",
+      description:
+        "Free comic reading application with complete features and no ads!, Built with Flutter.",
+      image: "./assets/images/mangaloom-2.webp",
+      technologies: ["Svelte 5", "SveleteKit"],
+      color: "orange",
+      githubUrl: "https://mangaloom.app/",
+    },
+    {
+      id: "Anymath",
+      title: "AnyMath: Math Elementary School and Junior High School",
+      description: "Learn basic math by playing games for children.",
+      image: "./assets/images/anymath.webp",
+      technologies: [
+        "Flutter",
+        "Dart",
+        "Dio",
+        "Getx",
+        "Shared Preference",
+        "Firebase",
+        "Isar",
+      ],
+      color: "indigo",
+      githubUrl:
+        "https://play.google.com/store/apps/details?id=com.studyo.studyo&hl=id",
+    },
+    {
       id: "Job Scraper API",
       title: "Job Scraper Glints,Jobstreet,LinkedIn",
       description:
@@ -462,17 +510,49 @@ const projects = {
       title: "Isyara App - Learn Sign Language",
       description:
         "Mobile application to help ordinary people recognize sign language with dictionary, quiz, and AI sign language translate features.",
-      image: "./assets/images/isyara.png",
+      image: "./assets/images/isyara.webp",
       technologies: ["Kotlin", "Android", "Tensorflow-lite", "CameraX"],
       color: "green",
       githubUrl: "https://github.com/Isyara-App",
     },
+
+    {
+      id: "Sman 12",
+      title: "SMAN 12 Surabaya Website",
+      description:
+        "Official school website with content management system using WordPress. Responsive design and user-friendly interface.",
+      image: "./assets/images/sman12.webp",
+      technologies: ["WordPress", "PHP", "MySQL", "Elementor"],
+      color: "purple",
+      githubUrl: "https://sman12sby.sch.id/",
+    },
+    {
+      id: "jumpdium",
+      title: "Jumpdium Bypass Medium Premium",
+      description:
+        "Application to read Medium articles for free without premium limitations.",
+      image: "./assets/images/jumpdium.webp",
+      technologies: ["Flutter", "WebView"],
+      color: "orange",
+      githubUrl: "https://github.com/ifqygazhar/jumpdium",
+    },
+    {
+      id: "Mangapp",
+      title: "Mangapp Read Comics for Free",
+      description: "Free comic reading application",
+      image: "./assets/images/banner.webp",
+      technologies: ["Flutter", "Bloc", "Dio", "SQLite", "Clean Architecture"],
+      color: "orange",
+      githubUrl: "https://github.com/ifqygazhar/mangap",
+    },
+  ],
+  id: [
     {
       id: "Mangaloom",
-      title: "Mangaloom Mobile - Read Comics for Free",
+      title: "Mangaloom Mobile - Baca Komik Gratis",
       description:
-        "Free comic reading application with complete features and no ads!, Built with Flutter.",
-      image: "./assets/images/mangaloom.png",
+        "Aplikasi baca komik gratis dengan fitur lengkap dan tanpa iklan!, Dibuat dengan Flutter.",
+      image: "./assets/images/mangaloom.webp",
       technologies: [
         "Flutter",
         "Dart",
@@ -491,43 +571,31 @@ const projects = {
       id: "Mangaloom Website",
       title: "Mangaloom Website - Read Comics for Free",
       description:
-        "Free comic reading application with complete features and no ads!, Built with Flutter.",
-      image: "./assets/images/mangaloom-2.png",
+        "Aplikasi website baca komik gratis responsive dengan fitur lengkap dan tanpa iklan!, Dibuat dengan SvelteKit.",
+      image: "./assets/images/mangaloom-2.webp",
       technologies: ["Svelte 5", "SveleteKit"],
       color: "orange",
       githubUrl: "https://mangaloom.app/",
     },
     {
-      id: "Sman 12",
-      title: "SMAN 12 Surabaya Website",
+      id: "Anymath",
+      title: "AnyMath: Matematika SD dan SMP",
       description:
-        "Official school website with content management system using WordPress. Responsive design and user-friendly interface.",
-      image: "./assets/images/sman12.png",
-      technologies: ["WordPress", "PHP", "MySQL", "Elementor"],
-      color: "purple",
-      githubUrl: "https://sman12sby.sch.id/",
+        "Belajar matematika dasar dengan bermain game untuk anak-anak.",
+      image: "./assets/images/anymath.webp",
+      technologies: [
+        "Flutter",
+        "Dart",
+        "Dio",
+        "Getx",
+        "Shared Preference",
+        "Firebase",
+        "Isar",
+      ],
+      color: "indigo",
+      githubUrl:
+        "https://play.google.com/store/apps/details?id=com.studyo.studyo&hl=id",
     },
-    {
-      id: "jumpdium",
-      title: "Jumpdium Bypass Medium Premium",
-      description:
-        "Application to read Medium articles for free without premium limitations.",
-      image: "./assets/images/jumpdium.png",
-      technologies: ["Flutter", "WebView"],
-      color: "orange",
-      githubUrl: "https://github.com/ifqygazhar/jumpdium",
-    },
-    {
-      id: "Mangapp",
-      title: "Mangapp Read Comics for Free",
-      description: "Free comic reading application",
-      image: "./assets/images/banner.png",
-      technologies: ["Flutter", "Bloc", "Dio", "SQLite", "Clean Architecture"],
-      color: "orange",
-      githubUrl: "https://github.com/ifqygazhar/mangap",
-    },
-  ],
-  id: [
     {
       id: "Job Scraper API",
       title: "Job Scraper Glints,Jobstreet,LinkedIn",
@@ -539,52 +607,24 @@ const projects = {
       color: "blue",
       githubUrl: "https://github.com/ifqygazhar/jobscraper-api",
     },
+
     {
       id: "Isyara App",
       title: "Isyara App - Belajar Bahasa Isyarat",
       description:
         "Aplikasi Mobile untuk membantu orang awam mengenal bahasa isyarat dengan fitur kamus,quiz,dan ai translate bahasa isyarat.",
-      image: "./assets/images/isyara.png",
+      image: "./assets/images/isyara.webp",
       technologies: ["Kotlin", "Android", "Tensorflow-lite", "CameraX"],
       color: "green",
       githubUrl: "https://github.com/Isyara-App",
     },
-    {
-      id: "Mangaloom",
-      title: "Mangaloom Mobile - Baca Komik Gratis",
-      description:
-        "Aplikasi baca komik gratis dengan fitur lengkap dan tanpa iklan!, Dibuat dengan Flutter.",
-      image: "./assets/images/mangaloom.png",
-      technologies: [
-        "Flutter",
-        "Dart",
-        "Drift (sqlite)",
-        "riverpod",
-        "Dio",
-        "Shared Preferences",
-        "auto route",
-        "notification",
-      ],
-      color: "indigo",
-      githubUrl:
-        "https://play.google.com/store/apps/details?id=id.mangaloom.app&hl=id",
-    },
-    {
-      id: "Mangaloom Website",
-      title: "Mangaloom Website - Read Comics for Free",
-      description:
-        "Free comic reading application with complete features and no ads!, Built with Flutter.",
-      image: "./assets/images/mangaloom-2.png",
-      technologies: ["Svelte 5", "SveleteKit"],
-      color: "orange",
-      githubUrl: "https://mangaloom.app/",
-    },
+
     {
       id: "Sman 12",
       title: "SMAN 12 Surabaya Website",
       description:
         "Website resmi sekolah dengan sistem manajemen konten menggunakan WordPress. Responsive design dan user-friendly interface.",
-      image: "./assets/images/sman12.png",
+      image: "./assets/images/sman12.webp",
       technologies: ["WordPress", "PHP", "MySQL", "Elementor"],
       color: "purple",
       githubUrl: "https://sman12sby.sch.id/",
@@ -594,7 +634,7 @@ const projects = {
       title: "Jumpdium Bypass Medium Premium",
       description:
         "Aplikasi untuk membaca artikel di Medium secara gratis tanpa batasan premium.",
-      image: "./assets/images/jumpdium.png",
+      image: "./assets/images/jumpdium.webp",
       technologies: ["Flutter", "WebView"],
       color: "orange",
       githubUrl: "https://github.com/ifqygazhar/jumpdium",
@@ -603,7 +643,7 @@ const projects = {
       id: "Mangapp",
       title: "Mangapp Baca Komik Gratis",
       description: "Aplikasi membaca komik gratis",
-      image: "./assets/images/banner.png",
+      image: "./assets/images/banner.webp",
       technologies: ["Flutter", "Bloc", "Dio", "SQLite", "Clean Architecture"],
       color: "orange",
       githubUrl: "https://github.com/ifqygazhar/mangap",
