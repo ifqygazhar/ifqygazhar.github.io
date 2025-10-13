@@ -569,7 +569,7 @@ const projects = {
     },
     {
       id: "Mangaloom Website",
-      title: "Mangaloom Website - Read Comics for Free",
+      title: "Mangaloom Website - Baca komik Gratis",
       description:
         "Aplikasi website baca komik gratis responsive dengan fitur lengkap dan tanpa iklan!, Dibuat dengan SvelteKit.",
       image: "./assets/images/mangaloom-2.webp",
