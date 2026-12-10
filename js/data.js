@@ -6,9 +6,9 @@ const defaultLanguage = "id";
 const personalInfo = {
   en: {
     name: "Ifqy Gifha Azhar",
-    title: "Mobile Developer",
+    title: "Mobile & Fullstack Developer",
     description:
-      "Mobile Developer and UI/UX Designer with experience in Flutter, Dart, and Kotlin. Experienced in cross-platform mobile application development and attractive user interface design. Passionate about creating user-friendly and performant mobile applications.",
+      "2026 Informatics Engineering graduate from Universitas Teknologi Bandung (GPA 3.70/4.00). Mobile Developer specializing in Flutter, Dart, and Kotlin, with hands-on experience as a Fullstack Next.js and Golang Backend Developer—including building custom GoPay Merchant payment gateways and webhook systems—alongside a strong background in UI/UX design.",
     profileImage: "./assets/images/profile.webp",
     contacts: [
       {
@@ -39,9 +39,9 @@ const personalInfo = {
   },
   id: {
     name: "Ifqy Gifha Azhar",
-    title: "Mobile Developer",
+    title: "Mobile & Fullstack Developer",
     description:
-      "Mobile Developer dan UI/UX Designer dengan pengalaman dalam Flutter, Dart, dan Kotlin. Berpengalaman dalam pengembangan aplikasi mobile cross-platform dan desain antarmuka pengguna yang menarik. Passionate dalam menciptakan aplikasi mobile yang user-friendly dan performant.",
+      "Lulusan S1 Teknik Informatika Universitas Teknologi Bandung tahun 2026 (IPK 3.70/4.00). Mobile Developer yang berspesialisasi dalam Flutter, Dart, dan Kotlin, serta berpengalaman sebagai Fullstack Next.js dan Backend Golang—termasuk membangun payment gateway mandiri dari GoPay Merchant dan sistem webhook—dengan latar belakang desain UI/UX.",
     profileImage: "./assets/images/profile.webp",
     contacts: [
       {
@@ -83,7 +83,15 @@ const skills = {
     {
       category: "Web Development",
       color: "orange",
-      items: ["Javascript", "Typescript", "Svelte", "SvelteKit"],
+      items: [
+        "JavaScript",
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Svelte",
+        "SvelteKit",
+        "Tailwind CSS",
+      ],
     },
     {
       category: "UI/UX Design",
@@ -94,19 +102,30 @@ const skills = {
       category: "Backend & Database",
       color: "green",
       items: [
+        "Golang",
         "PHP",
         "Laravel",
-        "Golang",
         "Python",
         "MySQL",
         "SQLite",
         "Cloud Firebase",
+        "REST API",
+        "Payment Gateway & Webhook",
       ],
     },
     {
       category: "Tools & Others",
       color: "orange",
-      items: ["Linux", "Mac OS", "Windows", "Git", "Firebase", "Supabase"],
+      items: [
+        "Linux",
+        "Ubuntu Server",
+        "Nginx",
+        "Mac OS",
+        "Windows",
+        "Git",
+        "Firebase",
+        "Supabase",
+      ],
     },
   ],
   id: [
@@ -116,9 +135,17 @@ const skills = {
       items: ["Dart", "Kotlin", "Flutter", "Android Native"],
     },
     {
-      category: "Pengenbangan Web",
+      category: "Pengembangan Web",
       color: "orange",
-      items: ["Javascript", "Typescript", "Svelte", "SvelteKit"],
+      items: [
+        "JavaScript",
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Svelte",
+        "SvelteKit",
+        "Tailwind CSS",
+      ],
     },
     {
       category: "Desain UI/UX",
@@ -129,19 +156,30 @@ const skills = {
       category: "Backend & Database",
       color: "green",
       items: [
+        "Golang",
         "PHP",
         "Laravel",
-        "Golang",
         "Python",
         "MySQL",
         "SQLite",
         "Cloud Firebase",
+        "REST API",
+        "Payment Gateway & Webhook",
       ],
     },
     {
       category: "Tools & Lainnya",
       color: "orange",
-      items: ["Linux", "Mac OS", "Windows", "Git", "Firebase", "Supabase"],
+      items: [
+        "Linux",
+        "Ubuntu Server",
+        "Nginx",
+        "Mac OS",
+        "Windows",
+        "Git",
+        "Firebase",
+        "Supabase",
+      ],
     },
   ],
 };
@@ -149,6 +187,42 @@ const skills = {
 // Work Experience Data with multilanguage support
 const workExperience = {
   en: [
+    {
+      position: "Fullstack Next.js Developer",
+      company: "MeongTopup (meng.ai.id)",
+      location: "Remote",
+      period: "Apr 2026 - Present",
+      responsibilities: [
+        "Developed and maintained the fullstack web platform meng.ai.id using Next.js, TypeScript, Tailwind CSS, and MySQL",
+        "Built a custom self-hosted payment gateway from GoPay Merchant (GoBiz) with custom Go webhook pipelines for real-time payment verification",
+        "Implemented automated digital product delivery, game top-up processing, AI token billing, and OTP services",
+        "Managed authentication, rate limiting, caching, and production deployment",
+      ],
+    },
+    {
+      position: "Backend Developer",
+      company: "Classy Branded Crew",
+      location: "Project - Remote",
+      period: "Dec 2025 - Mar 2026",
+      responsibilities: [
+        "Worked as Backend Developer and led the web development architecture for classybrandedcrew.com",
+        "Built and maintained the monolith backend architecture using Golang and MySQL",
+        "Configured and managed Nginx and Ubuntu Server for production hosting",
+        "Ensured API reliability, database performance, and secure e-commerce backend workflows",
+      ],
+    },
+    {
+      position: "Flutter Developer",
+      company: "Studyo.io - Math Games",
+      location: "Part time - Remote",
+      period: "Sep 2024 - Present",
+      responsibilities: [
+        "Working in Flutter team for educational math game development",
+        "Collaborating with team to create Essay and Game platform",
+        "AI implementation on platform using Firebase",
+        "Managing Database and Authentication with Firebase",
+      ],
+    },
     {
       position: "Freelance Mobile Developer",
       company: "Freelance",
@@ -163,14 +237,38 @@ const workExperience = {
     },
     {
       position: "Flutter Developer",
-      company: "Studyo.io - Math Games",
-      location: "Remote",
-      period: "Sep 2024 - Present",
+      company: "PT Nongki Kreasi Bangsa",
+      location: "Internship - Remote",
+      period: "Feb 2025 - Apr 2025",
       responsibilities: [
-        "Working in Flutter team for educational math game development",
-        "Collaborating with team to create Essay platform",
-        "AI implementation on platform using Firebase",
-        "Managing Database and Authentication with Firebase",
+        "Part of Flutter developer team",
+        "Helped company rewrite applications from native Kotlin/Java and Swift to Flutter",
+        "Learned clean architecture and latest technologies",
+        "Contributed to cross-platform application development",
+      ],
+    },
+    {
+      position: "Mobile Developer Cohort",
+      company: "Bangkit Academy",
+      location: "Remote",
+      period: "Sep 2024 - Jan 2025",
+      responsibilities: [
+        "Learned Android Native Development using Kotlin",
+        "Mastered Android Views (XML) and REST API consumption",
+        "AI implementation for Android Native development",
+        "Collaborated in mobile application development teams",
+      ],
+    },
+    {
+      position: "Flutter Developer",
+      company: "IDCamp Dicoding",
+      location: "Remote",
+      period: "Sep 2023 - Mar 2024",
+      responsibilities: [
+        "Learned to create mobile applications using Flutter framework",
+        "Mastered various case studies from beginner to intermediate level",
+        "Developed Flutter mobile application portfolio",
+        "Deepened best practices in mobile development",
       ],
     },
     {
@@ -201,57 +299,57 @@ const workExperience = {
       position: "UI/UX Designer",
       company: "PT Warung Usaha Indonesia",
       location: "Jakarta - Remote",
-      period: "Jun 2020 - Jan 2021",
+      period: "Jan 2020 - Jan 2021",
       responsibilities: [
-        "Worked as UI/UX designer for bankwaqf application",
+        "Worked as UI/UX designer for Bank Waqf Sunduq application",
         "Developed applications for Malaysia and Indonesia",
         "Used Figma software tools for design",
         "Collaborated with development team for design implementation",
       ],
     },
-    {
-      position: "Flutter Developer",
-      company: "Idcamp Dicoding",
-      location: "Remote",
-      period: "Sep 2023 - Mar 2024",
-      responsibilities: [
-        "Learned to create mobile applications using Flutter framework",
-        "Mastered various case studies from beginner to intermediate level",
-        "Developed Flutter mobile application portfolio",
-        "Deepened best practices in mobile development",
-      ],
-    },
-    {
-      position: "Mobile Developer",
-      company: "Bangkit Academy Cohort",
-      location: "Remote",
-      period: "Sep 2024 - Jan 2025",
-      responsibilities: [
-        "Learned Android Native Development using Kotlin",
-        "Mastered Android Views (XML) and REST API consumption",
-        "AI implementation for Android Native development",
-        "Collaborated in mobile application development teams",
-      ],
-    },
-    {
-      position: "Flutter Developer",
-      company: "PT Nongki Kreasi Bangsa",
-      location: "Remote",
-      period: "Feb 2025 - Apr 2025",
-      responsibilities: [
-        "Part of flutter developer team",
-        "Helped company rewrite applications from native kotlin/java and swift to flutter",
-        "Learned clean architecture and latest technologies",
-        "Contributed to cross-platform application development",
-      ],
-    },
   ],
   id: [
+    {
+      position: "Fullstack Next.js Developer",
+      company: "MeongTopup (meng.ai.id)",
+      location: "Remote",
+      period: "Apr 2026 - Sekarang",
+      responsibilities: [
+        "Mengembangkan dan mengelola platform web fullstack meng.ai.id menggunakan Next.js, TypeScript, Tailwind CSS, dan MySQL",
+        "Membangun payment gateway mandiri dari GoPay Merchant (GoBiz) dengan merangkai webhook Golang untuk verifikasi pembayaran real-time",
+        "Mengimplementasikan pengiriman produk digital otomatis, top-up game, billing token AI, dan layanan OTP",
+        "Mengelola autentikasi, rate limiting, caching, dan deployment produksi",
+      ],
+    },
+    {
+      position: "Backend Developer",
+      company: "Classy Branded Crew",
+      location: "Project - Remote",
+      period: "Des 2025 - Mar 2026",
+      responsibilities: [
+        "Bekerja sebagai Backend Developer sekaligus memegang arsitektur pengembangan web classybrandedcrew.com",
+        "Membangun dan mengelola backend menggunakan Golang dan MySQL dengan arsitektur monolith",
+        "Mengonfigurasi dan mengelola Nginx serta Ubuntu Server untuk deployment produksi",
+        "Menjaga keandalan sistem, performa database, dan integrasi API untuk operasional e-commerce",
+      ],
+    },
+    {
+      position: "Flutter Developer",
+      company: "Studyo.io - Math Games",
+      location: "Part time - Remote",
+      period: "Sep 2024 - Sekarang",
+      responsibilities: [
+        "Bekerja dalam tim Flutter untuk pengembangan game edukasi matematika",
+        "Berkolaborasi dengan tim untuk mengembangkan platform Essay dan Game",
+        "Implementasi kecerdasan buatan (AI) pada platform menggunakan Firebase",
+        "Mengelola Database dan Authentication dengan Firebase",
+      ],
+    },
     {
       position: "Freelance Mobile Developer",
       company: "Freelance",
       location: "Remote",
-      period: "Mar 2023 - Present",
+      period: "Mar 2023 - Sekarang",
       responsibilities: [
         "Mengembangkan aplikasi mobile menggunakan teknologi Dart dan Flutter",
         "Berencana untuk upgrade skill ke native Kotlin dan Swift",
@@ -261,14 +359,38 @@ const workExperience = {
     },
     {
       position: "Flutter Developer",
-      company: "Studyo.io - Math Games",
-      location: "Remote",
-      period: "Sep 2024 - Present",
+      company: "PT Nongki Kreasi Bangsa",
+      location: "Magang - Remote",
+      period: "Feb 2025 - Apr 2025",
       responsibilities: [
-        "Bekerja dalam tim Flutter untuk pengembangan game edukasi matematika",
-        "Berkolaborasi dengan tim untuk membuat platform Essay",
-        "Implementasi AI pada platform menggunakan Firebase",
-        "Mengelola Database dan Authentication dengan Firebase",
+        "Bagian dari tim Flutter developer",
+        "Membantu perusahaan rewrite aplikasi dari native Kotlin/Java dan Swift ke Flutter",
+        "Mempelajari clean architecture dan teknologi terbaru",
+        "Berkontribusi dalam pengembangan aplikasi cross-platform",
+      ],
+    },
+    {
+      position: "Mobile Developer Cohort",
+      company: "Bangkit Academy",
+      location: "Remote",
+      period: "Sep 2024 - Jan 2025",
+      responsibilities: [
+        "Belajar Android Native Development menggunakan Kotlin",
+        "Menguasai Android Views (XML) dan konsumsi REST API",
+        "Implementasi AI untuk Android Native development",
+        "Berkolaborasi dalam tim pengembangan aplikasi mobile",
+      ],
+    },
+    {
+      position: "Flutter Developer",
+      company: "IDCamp Dicoding",
+      location: "Remote",
+      period: "Sep 2023 - Mar 2024",
+      responsibilities: [
+        "Belajar membuat aplikasi mobile menggunakan Flutter framework",
+        "Menguasai berbagai case studies dari level beginner hingga intermediate",
+        "Mengembangkan portfolio aplikasi mobile Flutter",
+        "Mendalami best practices dalam mobile development",
       ],
     },
     {
@@ -299,48 +421,12 @@ const workExperience = {
       position: "UI/UX Designer",
       company: "PT Warung Usaha Indonesia",
       location: "Jakarta - Remote",
-      period: "Jun 2020 - Jan 2021",
+      period: "Jan 2020 - Jan 2021",
       responsibilities: [
-        "Bekerja sebagai UI/UX designer untuk aplikasi bankwaqf",
+        "Bekerja sebagai UI/UX designer untuk aplikasi Bank Waqf Sunduq",
         "Mengembangkan aplikasi untuk Malaysia dan Indonesia",
         "Menggunakan Figma software tools untuk design",
         "Berkolaborasi dengan tim development untuk implementasi design",
-      ],
-    },
-    {
-      position: "Flutter Developer",
-      company: "Idcamp Dicoding",
-      location: "Remote",
-      period: "Sep 2023 - Mar 2024",
-      responsibilities: [
-        "Belajar membuat aplikasi mobile menggunakan Flutter framework",
-        "Menguasai berbagai case studies dari level beginner hingga intermediate",
-        "Mengembangkan portfolio aplikasi mobile Flutter",
-        "Mendalami best practices dalam mobile development",
-      ],
-    },
-    {
-      position: "Mobile Developer",
-      company: "Bangkit Academy Cohort",
-      location: "Remote",
-      period: "Sep 2024 - Jan 2025",
-      responsibilities: [
-        "Belajar Android Native Development menggunakan Kotlin",
-        "Menguasai Android Views (XML) dan konsumsi REST API",
-        "Implementasi AI untuk Android Native development",
-        "Berkolaborasi dalam tim pengembangan aplikasi mobile",
-      ],
-    },
-    {
-      position: "Flutter Developer",
-      company: "PT Nongki Kreasi Bangsa",
-      location: "Remote",
-      period: "Feb 2025 - Apr 2025",
-      responsibilities: [
-        "Bagian dari tim flutter developer",
-        "Membantu perusahaan rewrite aplikasi dari native kotlin/java dan swift ke flutter",
-        "Mempelajari clean architecture dan teknologi terbaru",
-        "Berkontribusi dalam pengembangan aplikasi cross-platform",
       ],
     },
   ],
@@ -350,34 +436,34 @@ const workExperience = {
 const education = {
   en: [
     {
+      degree: "Informatics Engineering",
+      institution: "Universitas Teknologi Bandung",
+      location: "Bandung, West Java, Indonesia",
+      period: "2022 - 2026",
+      gpa: "3.70 / 4.00",
+    },
+    {
       degree: "Computer and Network Engineering",
       institution: "SMK Negeri 1 Cijulang",
       location: "Pangandaran, West Java, Indonesia",
       period: "2019 - 2022",
       gpa: "Excellent",
     },
-    {
-      degree: "Informatics Engineering",
-      institution: "University Technology Bandung",
-      location: "Bandung, West Java, Indonesia",
-      period: "2022 - Present",
-      gpa: "In Progress",
-    },
   ],
   id: [
+    {
+      degree: "Teknik Informatika",
+      institution: "Universitas Teknologi Bandung",
+      location: "Bandung, Jawa Barat, Indonesia",
+      period: "2022 - 2026",
+      gpa: "3.70 / 4.00",
+    },
     {
       degree: "Teknik Komputer dan Jaringan",
       institution: "SMK Negeri 1 Cijulang",
       location: "Pangandaran, Jawa Barat, Indonesia",
       period: "2019 - 2022",
       gpa: "Sangat Baik",
-    },
-    {
-      degree: "Teknik Informatika",
-      institution: "University Technology Bandung",
-      location: "Bandung, Jawa Barat, Indonesia",
-      period: "2022 - Sekarang",
-      gpa: "Sedang Berlangsung",
     },
   ],
 };
@@ -447,6 +533,40 @@ const certifications = [
 const projects = {
   en: [
     {
+      id: "MeongTopup",
+      title: "MeongTopup (meng.ai.id) - Digital Products & Top-Up",
+      description:
+        "Fullstack Next.js platform for game top-ups, AI tokens, OTP services, and digital products, integrated with a self-built GoPay Merchant (GoBiz) payment gateway and custom Go webhook pipelines.",
+      image: "./assets/images/meongtopup.webp",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "MySQL",
+        "Golang",
+        "GoPay Merchant Webhook",
+        "Payment Gateway",
+      ],
+      color: "indigo",
+      githubUrl: "https://meng.ai.id/",
+    },
+    {
+      id: "Classy Branded Crew",
+      title: "Classy Branded Crew - E-Commerce Backend & Web",
+      description:
+        "Backend and monolith web architecture for classybrandedcrew.com built with Golang, MySQL, Nginx, and Ubuntu Server.",
+      image: "./assets/images/classybrandedcrew.webp",
+      technologies: [
+        "Golang",
+        "MySQL",
+        "Nginx",
+        "Ubuntu Server",
+        "Monolith Architecture",
+      ],
+      color: "purple",
+      githubUrl: "https://classybrandedcrew.com/",
+    },
+    {
       id: "Mangaloom",
       title: "Mangaloom Mobile - Read Comics for Free",
       description:
@@ -470,9 +590,9 @@ const projects = {
       id: "Mangaloom Website",
       title: "Mangaloom Website - Read Comics for Free",
       description:
-        "Free comic reading application with complete features and no ads!, Built with Flutter.",
+        "Free comic reading application with complete features and no ads!, Built with SvelteKit.",
       image: "./assets/images/mangaloom-2.webp",
-      technologies: ["Svelte 5", "SveleteKit"],
+      technologies: ["Svelte 5", "SvelteKit"],
       color: "orange",
       githubUrl: "https://mangaloom.app/",
     },
@@ -548,6 +668,40 @@ const projects = {
   ],
   id: [
     {
+      id: "MeongTopup",
+      title: "MeongTopup (meng.ai.id) - Produk Digital & Top-Up",
+      description:
+        "Platform Fullstack Next.js untuk top-up game, token AI, layanan OTP, dan produk digital. Terintegrasi dengan payment gateway buatan sendiri dari GoPay Merchant (GoBiz) menggunakan webhook Golang.",
+      image: "./assets/images/meongtopup.webp",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "MySQL",
+        "Golang",
+        "GoPay Merchant Webhook",
+        "Payment Gateway",
+      ],
+      color: "indigo",
+      githubUrl: "https://meng.ai.id/",
+    },
+    {
+      id: "Classy Branded Crew",
+      title: "Classy Branded Crew - Backend & Arsitektur Web",
+      description:
+        "Backend dan arsitektur web monolith untuk platform e-commerce classybrandedcrew.com menggunakan Golang, MySQL, Nginx, dan Ubuntu Server.",
+      image: "./assets/images/classybrandedcrew.webp",
+      technologies: [
+        "Golang",
+        "MySQL",
+        "Nginx",
+        "Ubuntu Server",
+        "Monolith Architecture",
+      ],
+      color: "purple",
+      githubUrl: "https://classybrandedcrew.com/",
+    },
+    {
       id: "Mangaloom",
       title: "Mangaloom Mobile - Baca Komik Gratis",
       description:
@@ -569,11 +723,11 @@ const projects = {
     },
     {
       id: "Mangaloom Website",
-      title: "Mangaloom Website - Baca komik Gratis",
+      title: "Mangaloom Website - Baca Komik Gratis",
       description:
         "Aplikasi website baca komik gratis responsive dengan fitur lengkap dan tanpa iklan!, Dibuat dengan SvelteKit.",
       image: "./assets/images/mangaloom-2.webp",
-      technologies: ["Svelte 5", "SveleteKit"],
+      technologies: ["Svelte 5", "SvelteKit"],
       color: "orange",
       githubUrl: "https://mangaloom.app/",
     },
